@@ -4,6 +4,8 @@ An end-to-end pipeline that **predicts which telecom customers are likely to chu
 
 The goal is practical: **lower the churn rate** while spending retention budget only where expected net profit is positive.
 
+> **Using this with your own data?** See the [User Guide](USER_GUIDE.md).
+
 ## Highlights
 
 - **Leakage-free:** the train/test split happens first; thresholds, imputers, scalers and encoders are fitted on train only.
@@ -87,6 +89,46 @@ python run_pipeline.py
 ```
 
 Options: `--data-dir`, `--output-dir`, `--test-size` (default 0.20), `--seed` (default 42), `--show-plots`.
+
+## Run in Google Colab (no local setup)
+
+Open [Google Colab](https://colab.research.google.com), create a new notebook, and run each block below in its own cell (one after another).
+
+**Cell 1: get the code**
+```python
+!git clone https://github.com/FatihAzzam/Customer-Churn-Prediction-Retention-Analysis.git
+%cd Customer-Churn-Prediction-Retention-Analysis
+```
+
+**Cell 2: install dependencies**
+```python
+!pip install -r requirements.txt
+```
+
+**Cell 3: add your data** (choose ONE option)
+
+*Option A: upload your own files.* Run this cell, click **Choose files**, and select both `Client.csv` and `Record.csv`:
+```python
+import os
+from google.colab import files
+
+os.makedirs("data", exist_ok=True)
+uploaded = files.upload()          # select Client.csv and Record.csv
+for name in uploaded:
+    os.replace(name, f"data/{name}")
+```
+
+*Option B: generate synthetic data to test that everything runs* (results are meaningless):
+```python
+!python scripts/generate_sample_data.py --n 20000 --out data
+```
+
+**Cell 4: run the pipeline**
+```python
+!python run_pipeline.py
+```
+
+When you see `[DONE]`, the results are in the `outputs/` folder (open the folder icon on the left, right-click a file, then **Download**). Colab files are temporary and disappear when the session ends, so download what you need.
 
 ## Data
 
